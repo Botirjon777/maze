@@ -1,40 +1,54 @@
 package com.example.maze
 
 object MazeData {
-
-    val grid = arrayOf(
-        intArrayOf(26,  8, 10,  9),
-        intArrayOf(28,  1,  0, 12),
-        intArrayOf(12, 10,  9, 13),
-        intArrayOf( 6,  5,  6,  5)
+    var mazeArr = arrayOf(
+        intArrayOf(26,  1,  4,  2),
+        intArrayOf(12,  6, 10,  9),
+        intArrayOf(12,  3, 12, 12),
+        intArrayOf( 6,  3,  5,  0)
     )
+    var numRows = mazeArr.size
+    var numCols = mazeArr[0].size
 
-    val rows = grid.size
-    val cols = grid[0].size
-
-    fun canMoveLeft(row: Int, col: Int): Boolean {
-        return (grid[row][col] and 1) != 0 && col - 1 >= 0
+    fun goLeft(r: Int, c: Int): Boolean {
+        if ((mazeArr[r][c] and 1) != 0 && c - 1 >= 0) {
+            return true
+        }
+        return false
     }
 
-    fun canMoveRight(row: Int, col: Int): Boolean {
-        return (grid[row][col] and 2) != 0 && col + 1 < cols
+    fun goRight(r: Int, c: Int): Boolean {
+        if ((mazeArr[r][c] and 2) != 0 && c + 1 < numCols) {
+            return true
+        }
+        return false
     }
 
-    fun canMoveUp(row: Int, col: Int): Boolean {
-        return (grid[row][col] and 4) != 0 && row - 1 >= 0
+    fun goUp(r: Int, c: Int): Boolean {
+        if ((mazeArr[r][c] and 4) != 0 && r - 1 >= 0) {
+            return true
+        }
+        return false
     }
 
-    fun canMoveDown(row: Int, col: Int): Boolean {
-        return (grid[row][col] and 8) != 0 && row + 1 < rows
+    fun goDown(r: Int, c: Int): Boolean {
+        if ((mazeArr[r][c] and 8) != 0 && r + 1 < numRows) {
+            return true
+        }
+        return false
     }
 
-    fun findStart(): Pair<Int, Int> {
-        for (r in 0 until rows) {
-            for (c in 0 until cols) {
-                if ((grid[r][c] and 16) != 0) {
-                    return Pair(r, c)
+    fun getStart(): Pair<Int, Int> {
+        var i = 0
+        while (i < numRows) {
+            var j = 0
+            while (j < numCols) {
+                if ((mazeArr[i][j] and 16) != 0) {
+                    return Pair(i, j)
                 }
+                j++
             }
+            i++
         }
         return Pair(0, 0)
     }
